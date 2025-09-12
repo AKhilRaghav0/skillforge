@@ -1,15 +1,14 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:skillforge/providers/user_provider.dart';
 import 'package:skillforge/features/advisor/advisor_viewmodel.dart';
-import 'package:skillforge/features/advisor/widgets/modern_chat_message_widget.dart';
 import 'package:skillforge/features/advisor/widgets/typewriter_text_widget.dart';
 import 'package:skillforge/features/advisor/widgets/pdf_progress_dialog.dart';
 import 'package:skillforge/services/resume_service.dart';
 import 'package:skillforge/services/pdf_service.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
+import 'package:lottie/lottie.dart';
 
 class ModernAdvisorView extends StatefulWidget {
   const ModernAdvisorView({super.key});
@@ -422,20 +421,11 @@ class _ModernAdvisorViewState extends State<ModernAdvisorView>
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              width: 80,
-              height: 80,
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.surfaceVariant,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: PhosphorIcon(
-                PhosphorIcons.chatCircle(),
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-                size: 40,
-              ),
+            SizedBox(
+              height: 140,
+              child: Lottie.network('https://assets5.lottiefiles.com/packages/lf20_qp1q7mct.json', repeat: true),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 8),
             Text(
               'What can I help with?',
               style: Theme.of(context).textTheme.headlineSmall?.copyWith(

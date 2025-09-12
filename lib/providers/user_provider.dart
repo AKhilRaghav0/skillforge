@@ -6,10 +6,20 @@ import '../models/user_data.dart';
 class UserProvider extends ChangeNotifier {
   UserData _userData = UserData.empty;
   bool _isLoading = false;
+  int _xp = 0;
+  int _level = 1;
+  int _assessmentsTaken = 0;
+  int _bestScore = 0;
+  int _lastScore = 0;
 
   UserData get userData => _userData;
   bool get isLoading => _isLoading;
   bool get isOnboarded => _userData.isOnboarded;
+  int get xp => _xp;
+  int get level => _level;
+  int get assessmentsTaken => _assessmentsTaken;
+  int get bestScore => _bestScore;
+  int get lastScore => _lastScore;
 
   Future<void> loadUserData() async {
     debugPrint('📱 Loading user data...');
@@ -28,6 +38,11 @@ class UserProvider extends ChangeNotifier {
       } else {
         debugPrint('📭 No saved user data found');
       }
+      _xp = prefs.getInt('xp') ?? 0;
+      _level = prefs.getInt('level') ?? 1;
+      _assessmentsTaken = prefs.getInt('assessmentsTaken') ?? 0;
+      _bestScore = prefs.getInt('bestScore') ?? 0;
+      _lastScore = prefs.getInt('lastScore') ?? 0;
     } catch (e) {
       debugPrint('❌ Error loading user data: $e');
     } finally {
@@ -45,6 +60,11 @@ class UserProvider extends ChangeNotifier {
       final prefs = await SharedPreferences.getInstance();
       final userDataJson = json.encode(userData.toJson());
       await prefs.setString('user_data', userDataJson);
+      await prefs.setInt('xp', _xp);
+      await prefs.setInt('level', _level);
+      await prefs.setInt('assessmentsTaken', _assessmentsTaken);
+      await prefs.setInt('bestScore', _bestScore);
+      await prefs.setInt('lastScore', _lastScore);
       
       _userData = userData;
       debugPrint('✅ User data saved successfully');
@@ -54,6 +74,23 @@ class UserProvider extends ChangeNotifier {
       _isLoading = false;
       notifyListeners();
     }
+  }
+
+  Future<void> addXp(int amount) async {
+    _xp += amount;
+    // Simple leveling: every 100 XP → next level
+    while (_xp >= _level * 100) {
+      _xp -= _level * 100;
+      _level += 1;
+    }
+    await saveUserData(_userData);
+  }
+
+  Future<void> recordAssessment(int score) async {
+    _assessmentsTaken += 1;
+    _lastScore = score;
+    if (score > _bestScore) _bestScore = score;
+    await saveUserData(_userData);
   }
 
   Future<void> updateUserData(UserData userData) async {

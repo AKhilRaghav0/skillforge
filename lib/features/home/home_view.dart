@@ -3,7 +3,8 @@ import 'package:provider/provider.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:skillforge/app/theme.dart';
 import 'package:skillforge/providers/user_provider.dart';
-import 'package:skillforge/features/skills/skill_assessment_view.dart';
+import 'package:skillforge/features/stats/stats_screen.dart';
+import 'package:skillforge/features/assessment/assessment_screen.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
@@ -39,6 +40,11 @@ class HomeView extends StatelessWidget {
   }
 
   Widget _buildHeader(BuildContext context, String name) {
+    final user = context.watch<UserProvider>();
+    final int level = user.level;
+    final int xp = user.xp;
+    final int nextLevelXp = level * 100;
+    final double progress = nextLevelXp == 0 ? 0 : (xp / nextLevelXp).clamp(0.0, 1.0);
     final hour = DateTime.now().hour;
     String greeting;
     if (hour < 12) {
@@ -65,6 +71,59 @@ class HomeView extends StatelessWidget {
             color: ClimblyTheme.charcoal,
             fontWeight: FontWeight.bold,
           ),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              decoration: BoxDecoration(
+                color: ClimblyTheme.charcoal,
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Text(
+                'Lv. $level',
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: LinearProgressIndicator(
+                      minHeight: 8,
+                      value: progress,
+                      backgroundColor: ClimblyTheme.gray.withOpacity(0.15),
+                      valueColor: AlwaysStoppedAnimation<Color>(ClimblyTheme.charcoal),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '$xp / $nextLevelXp XP',
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: ClimblyTheme.gray,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            IconButton(
+              tooltip: 'View stats',
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const StatsScreen()),
+                );
+              },
+              icon: Icon(Icons.emoji_events_rounded, color: ClimblyTheme.charcoal),
+            )
+          ],
         ),
         const SizedBox(height: 8),
         Text(
@@ -104,7 +163,7 @@ class HomeView extends StatelessWidget {
               ClimblyTheme.charcoal,
               () => Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => const SkillAssessmentView()),
+                MaterialPageRoute(builder: (context) => const AssessmentScreen()),
               ),
             ),
             _buildActionCard(

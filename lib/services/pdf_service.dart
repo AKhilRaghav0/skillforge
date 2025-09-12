@@ -10,7 +10,7 @@ import 'package:skillforge/services/gemini_service.dart';
 import 'package:markdown/markdown.dart' as md;
 
 class PDFService {
-  // Simple markdown parser for PDF - handles basic formatting
+  // Enhanced markdown parser for PDF - handles comprehensive formatting
   static List<pw.Widget> _parseMarkdownToPDF(String markdownText) {
     List<pw.Widget> widgets = [];
     
@@ -21,50 +21,98 @@ class PDFService {
       String line = lines[i].trim();
       
       if (line.isEmpty) {
-        widgets.add(pw.SizedBox(height: 8));
+        widgets.add(pw.SizedBox(height: 6));
         continue;
       }
       
       // Headers
       if (line.startsWith('### ')) {
         widgets.add(
-          pw.Padding(
-            padding: const pw.EdgeInsets.only(bottom: 8, top: 4),
-            child: pw.Text(
-              line.substring(4),
-              style: pw.TextStyle(
-                fontSize: 16,
-                fontWeight: pw.FontWeight.bold,
-                color: PdfColors.grey600,
-              ),
+          pw.Container(
+            margin: const pw.EdgeInsets.only(bottom: 12, top: 8),
+            padding: const pw.EdgeInsets.all(12),
+            decoration: pw.BoxDecoration(
+              color: PdfColors.grey100,
+              borderRadius: pw.BorderRadius.circular(6),
+              border: pw.Border.all(color: PdfColors.grey300, width: 1),
+            ),
+            child: pw.Row(
+              children: [
+                pw.Text(
+                  '📋 ',
+                  style: pw.TextStyle(fontSize: 16),
+                ),
+                pw.Expanded(
+                  child: pw.Text(
+                    line.substring(4),
+                    style: pw.TextStyle(
+                      fontSize: 16,
+                      fontWeight: pw.FontWeight.bold,
+                      color: PdfColors.grey800,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         );
       } else if (line.startsWith('## ')) {
         widgets.add(
-          pw.Padding(
-            padding: const pw.EdgeInsets.only(bottom: 12, top: 6),
-            child: pw.Text(
-              line.substring(3),
-              style: pw.TextStyle(
-                fontSize: 18,
-                fontWeight: pw.FontWeight.bold,
-                color: PdfColors.grey700,
-              ),
+          pw.Container(
+            margin: const pw.EdgeInsets.only(bottom: 16, top: 12),
+            padding: const pw.EdgeInsets.all(16),
+            decoration: pw.BoxDecoration(
+              color: PdfColors.grey200,
+              borderRadius: pw.BorderRadius.circular(8),
+              border: pw.Border.all(color: PdfColors.grey400, width: 1),
+            ),
+            child: pw.Row(
+              children: [
+                pw.Text(
+                  '📊 ',
+                  style: pw.TextStyle(fontSize: 20),
+                ),
+                pw.Expanded(
+                  child: pw.Text(
+                    line.substring(3),
+                    style: pw.TextStyle(
+                      fontSize: 18,
+                      fontWeight: pw.FontWeight.bold,
+                      color: PdfColors.grey800,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         );
       } else if (line.startsWith('# ')) {
         widgets.add(
-          pw.Padding(
-            padding: const pw.EdgeInsets.only(bottom: 16, top: 8),
-            child: pw.Text(
-              line.substring(2),
-              style: pw.TextStyle(
-                fontSize: 20,
-                fontWeight: pw.FontWeight.bold,
-                color: PdfColors.grey800,
-              ),
+          pw.Container(
+            margin: const pw.EdgeInsets.only(bottom: 20, top: 16),
+            padding: const pw.EdgeInsets.all(20),
+            decoration: pw.BoxDecoration(
+              color: PdfColors.grey300,
+              borderRadius: pw.BorderRadius.circular(10),
+              border: pw.Border.all(color: PdfColors.grey500, width: 2),
+            ),
+            child: pw.Row(
+              children: [
+                pw.Text(
+                  '🎯 ',
+                  style: pw.TextStyle(fontSize: 24),
+                ),
+                pw.Expanded(
+                  child: pw.Text(
+                    line.substring(2),
+                    style: pw.TextStyle(
+                      fontSize: 20,
+                      fontWeight: pw.FontWeight.bold,
+                      color: PdfColors.grey900,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         );
@@ -72,22 +120,27 @@ class PDFService {
       // Lists
       else if (line.startsWith('- ') || line.startsWith('* ')) {
         widgets.add(
-          pw.Padding(
-            padding: const pw.EdgeInsets.only(bottom: 4, left: 16),
+          pw.Container(
+            margin: const pw.EdgeInsets.only(bottom: 6, left: 20),
+            padding: const pw.EdgeInsets.all(8),
+            decoration: pw.BoxDecoration(
+              color: PdfColors.grey50,
+              borderRadius: pw.BorderRadius.circular(4),
+              border: pw.Border.all(color: PdfColors.grey200, width: 0.5),
+            ),
             child: pw.Row(
               crossAxisAlignment: pw.CrossAxisAlignment.start,
               children: [
                 pw.Text(
                   '• ',
                   style: pw.TextStyle(
-                    fontSize: 12,
+                    fontSize: 14,
                     color: PdfColors.grey600,
                     fontWeight: pw.FontWeight.bold,
                   ),
                 ),
                 pw.Expanded(
-                  child: pw.Row(
-                    crossAxisAlignment: pw.CrossAxisAlignment.start,
+                  child: pw.Wrap(
                     children: _parseInlineFormatting(line.substring(2)),
                   ),
                 ),
@@ -100,22 +153,38 @@ class PDFService {
       else if (RegExp(r'^\d+\. ').hasMatch(line)) {
         String number = RegExp(r'^\d+').firstMatch(line)?.group(0) ?? '1';
         widgets.add(
-          pw.Padding(
-            padding: const pw.EdgeInsets.only(bottom: 4, left: 16),
+          pw.Container(
+            margin: const pw.EdgeInsets.only(bottom: 6, left: 20),
+            padding: const pw.EdgeInsets.all(8),
+            decoration: pw.BoxDecoration(
+              color: PdfColors.grey50,
+              borderRadius: pw.BorderRadius.circular(4),
+              border: pw.Border.all(color: PdfColors.grey200, width: 0.5),
+            ),
             child: pw.Row(
               crossAxisAlignment: pw.CrossAxisAlignment.start,
               children: [
-                pw.Text(
-                  '$number. ',
-                  style: pw.TextStyle(
-                    fontSize: 12,
-                    color: PdfColors.grey600,
-                    fontWeight: pw.FontWeight.bold,
+                pw.Container(
+                  width: 24,
+                  height: 24,
+                  decoration: pw.BoxDecoration(
+                    color: PdfColors.grey400,
+                    shape: pw.BoxShape.circle,
+                  ),
+                  child: pw.Center(
+                    child: pw.Text(
+                      number,
+                      style: pw.TextStyle(
+                        fontSize: 12,
+                        color: PdfColors.white,
+                        fontWeight: pw.FontWeight.bold,
+                      ),
+                    ),
                   ),
                 ),
+                pw.SizedBox(width: 8),
                 pw.Expanded(
-                  child: pw.Row(
-                    crossAxisAlignment: pw.CrossAxisAlignment.start,
+                  child: pw.Wrap(
                     children: _parseInlineFormatting(line.substring(number.length + 2)),
                   ),
                 ),
@@ -149,25 +218,25 @@ class PDFService {
         if (tableData.length > 1) {
           widgets.add(
             pw.Container(
-              margin: const pw.EdgeInsets.symmetric(vertical: 12),
+              margin: const pw.EdgeInsets.symmetric(vertical: 16),
               decoration: pw.BoxDecoration(
-                border: pw.Border.all(color: PdfColors.grey400, width: 1),
-                borderRadius: pw.BorderRadius.circular(8),
+                border: pw.Border.all(color: PdfColors.grey400, width: 2),
+                borderRadius: pw.BorderRadius.circular(10),
                 boxShadow: [
                   pw.BoxShadow(
                     color: PdfColors.grey200,
-                    blurRadius: 4,
+                    blurRadius: 8,
                   ),
                 ],
               ),
               child: pw.Table(
                 border: pw.TableBorder(
-                  horizontalInside: pw.BorderSide(color: PdfColors.grey300, width: 0.5),
-                  verticalInside: pw.BorderSide(color: PdfColors.grey300, width: 0.5),
-                  left: pw.BorderSide(color: PdfColors.grey400, width: 1),
-                  right: pw.BorderSide(color: PdfColors.grey400, width: 1),
-                  top: pw.BorderSide(color: PdfColors.grey400, width: 1),
-                  bottom: pw.BorderSide(color: PdfColors.grey400, width: 1),
+                  horizontalInside: pw.BorderSide(color: PdfColors.grey300, width: 1),
+                  verticalInside: pw.BorderSide(color: PdfColors.grey300, width: 1),
+                  left: pw.BorderSide(color: PdfColors.grey400, width: 2),
+                  right: pw.BorderSide(color: PdfColors.grey400, width: 2),
+                  top: pw.BorderSide(color: PdfColors.grey400, width: 2),
+                  bottom: pw.BorderSide(color: PdfColors.grey400, width: 2),
                 ),
                 children: tableData.asMap().entries.map((entry) {
                   int index = entry.key;
@@ -175,12 +244,11 @@ class PDFService {
                   
                   return pw.TableRow(
                     decoration: pw.BoxDecoration(
-                      color: index == 0 ? PdfColors.grey200 : PdfColors.white,
+                      color: index == 0 ? PdfColors.grey300 : PdfColors.white,
                     ),
                     children: row.map((cell) => pw.Padding(
-                      padding: const pw.EdgeInsets.all(12),
-                      child: pw.Row(
-                        crossAxisAlignment: pw.CrossAxisAlignment.start,
+                      padding: const pw.EdgeInsets.all(16),
+                      child: pw.Wrap(
                         children: _parseInlineFormatting(cell),
                       ),
                     )).toList(),
@@ -202,19 +270,38 @@ class PDFService {
         
         widgets.add(
           pw.Container(
-            padding: const pw.EdgeInsets.all(12),
-            margin: const pw.EdgeInsets.symmetric(vertical: 8),
+            padding: const pw.EdgeInsets.all(16),
+            margin: const pw.EdgeInsets.symmetric(vertical: 12),
             decoration: pw.BoxDecoration(
               color: PdfColors.grey100,
-              borderRadius: pw.BorderRadius.circular(6),
-              border: pw.Border.all(color: PdfColors.grey300),
+              borderRadius: pw.BorderRadius.circular(8),
+              border: pw.Border.all(color: PdfColors.grey400, width: 1),
             ),
-            child: pw.Text(
-              codeLines.join('\n'),
-              style: pw.TextStyle(
-                fontSize: 11,
-                color: PdfColors.grey800,
-              ),
+            child: pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                pw.Row(
+                  children: [
+                    pw.Text('💻 ', style: pw.TextStyle(fontSize: 14)),
+                    pw.Text(
+                      'Code',
+                      style: pw.TextStyle(
+                        fontSize: 12,
+                        fontWeight: pw.FontWeight.bold,
+                        color: PdfColors.grey600,
+                      ),
+                    ),
+                  ],
+                ),
+                pw.SizedBox(height: 8),
+                pw.Text(
+                  codeLines.join('\n'),
+                  style: pw.TextStyle(
+                    fontSize: 11,
+                    color: PdfColors.grey800,
+                  ),
+                ),
+              ],
             ),
           ),
         );
@@ -222,10 +309,15 @@ class PDFService {
       // Regular paragraphs
       else {
         widgets.add(
-          pw.Padding(
-            padding: const pw.EdgeInsets.only(bottom: 8),
-            child: pw.Row(
-              crossAxisAlignment: pw.CrossAxisAlignment.start,
+          pw.Container(
+            margin: const pw.EdgeInsets.only(bottom: 10),
+            padding: const pw.EdgeInsets.all(12),
+            decoration: pw.BoxDecoration(
+              color: PdfColors.grey100,
+              borderRadius: pw.BorderRadius.circular(6),
+              border: pw.Border.all(color: PdfColors.grey200, width: 0.5),
+            ),
+            child: pw.Wrap(
               children: _parseInlineFormatting(line),
             ),
           ),
@@ -422,43 +514,110 @@ class PDFService {
       debugPrint('🤖 Generating enhanced content with Gemini...');
       
       final prompt = '''
-You are Climbly AI, a professional career advisor. Transform this career advice into a comprehensive, structured PDF document.
+You are Climbly AI, a professional career advisor. Create a comprehensive PDF-ready career report.
 
-Original Content:
-$originalContent
+**User:** $userName
+**Original Content:** $originalContent
 
-User: $userName
+**CRITICAL PDF FORMATTING INSTRUCTIONS:**
+Format this content EXACTLY for PDF generation with these rules:
 
-Please create a detailed, professional career guidance report with the following structure:
+**HEADERS:**
+- Use # for main sections (EXECUTIVE SUMMARY, SKILL GAPS, etc.)
+- Use ## for subsections
+- Use ### for sub-subsections
+
+**LISTS:**
+- Use - for bullet points (NOT * or other symbols)
+- Use 1. 2. 3. for numbered lists
+- Keep lists simple and clean
+
+**TABLES:**
+- Use | to separate columns
+- Use | Header 1 | Header 2 | Header 3 | for headers
+- Use | --- | --- | --- | for separator line
+- Use | Data 1 | Data 2 | Data 3 | for rows
+- Keep tables simple with 2-4 columns max
+
+**TEXT FORMATTING:**
+- Use **text** for bold (NOT __text__)
+- Use *text* for italic (NOT _text_)
+- Use `text` for code/technical terms
+- NO complex markdown syntax
+
+**STRUCTURE YOUR REPORT AS:**
 
 # EXECUTIVE SUMMARY
-[2-3 paragraph summary of key recommendations]
+Brief 2-3 sentence overview of recommendations
 
-# CURRENT SITUATION ANALYSIS
-[Analysis of user's current position and skills]
+# SKILL GAPS ANALYSIS
+## Current Skills
+- List current skills from user profile
 
-# SKILL GAPS IDENTIFIED
-[Specific skills that need development with priority levels]
+## Required Skills
+- List skills needed for target roles
 
-# RECOMMENDED LEARNING PATH
-[Structured learning recommendations with timelines]
+## Gap Analysis
+| Skill | Current Level | Required Level | Priority |
+| --- | --- | --- | --- |
+| Skill 1 | Beginner | Intermediate | High |
+| Skill 2 | Intermediate | Advanced | Medium |
 
-# CAREER OPPORTUNITIES
-[Specific career paths and opportunities]
+# CAREER ROADMAP
+## Phase 1: Foundation (Months 1-3)
+1. **Action 1** - Specific task with deadline
+2. **Action 2** - Specific task with deadline
 
-# ACTION PLAN
-[Step-by-step actionable items with deadlines]
+## Phase 2: Development (Months 4-6)
+1. **Action 1** - Specific task with deadline
+2. **Action 2** - Specific task with deadline
 
 # RESOURCE RECOMMENDATIONS
-[Specific resources, courses, and tools]
+## Online Courses
+- **Course Name** - Platform (Duration, Cost)
+- **Course Name** - Platform (Duration, Cost)
 
-# NEXT STEPS
-[Immediate next actions to take]
+## Books
+- **Book Title** by Author - Brief description
+- **Book Title** by Author - Brief description
+
+## Tools & Platforms
+- **Tool Name** - Purpose and why it's important
+- **Tool Name** - Purpose and why it's important
 
 # INDUSTRY INSIGHTS
-[Relevant industry trends and insights]
+## Market Trends
+- Key trend 1 with explanation
+- Key trend 2 with explanation
 
-Make it professional, detailed, and actionable. Use bullet points, numbered lists, and clear headings. Include specific timelines and priorities.
+## Salary Expectations
+| Role | Entry Level | Mid Level | Senior Level |
+| --- | --- | --- | --- |
+| Role 1 | \$X-Y | \$X-Y | \$X-Y |
+| Role 2 | \$X-Y | \$X-Y | \$X-Y |
+
+# NEXT STEPS
+## Immediate Actions (This Week)
+1. **Action 1** - Specific, actionable step
+2. **Action 2** - Specific, actionable step
+
+## Short-term Goals (Next Month)
+1. **Goal 1** - Measurable objective
+2. **Goal 2** - Measurable objective
+
+**CRITICAL REQUIREMENTS:**
+- Generate EXTENSIVE, DETAILED content that fills entire pages
+- Use ONLY the markdown syntax specified above
+- Make every recommendation specific and actionable
+- Ensure tables are properly formatted with | separators
+- Use **bold** for important terms and action items
+- Include specific examples, case studies, and detailed explanations
+- Add multiple subsections under each main section
+- Provide comprehensive lists with 5-10 items each
+- Include detailed timelines, costs, and specific resources
+- Make content dense and information-rich
+- Use emojis in headers: 📊 for data, 🎯 for goals, 📚 for resources, etc.
+- Ensure every page is fully utilized with valuable content
 ''';
 
       final model = GenerativeModel(
@@ -507,24 +666,78 @@ Please create a detailed, professional learning roadmap with the following struc
 [Expert-level skills and portfolio]
 
 # MILESTONE TIMELINE
-[Key milestones with dates and deliverables]
+| Week | Phase | Key Milestone | Deliverable |
+| --- | --- | --- | --- |
+| 1-2 | Foundation | Complete basics | Project 1 |
+| 3-4 | Foundation | Master fundamentals | Project 2 |
+| 5-8 | Intermediate | Build skills | Project 3-4 |
+| 9-12 | Advanced | Specialize | Major Projects |
+| 13-16 | Mastery | Expert level | Capstone |
 
 # SKILL PROGRESSION CHART
-[Visual representation of skill development]
+| Skill | Beginner | Intermediate | Advanced | Expert |
+| --- | --- | --- | --- | --- |
+| Skill 1 | Month 1 | Month 3 | Month 6 | Month 8 |
+| Skill 2 | Month 1 | Month 4 | Month 7 | Month 8 |
 
 # PROJECT ROADMAP
-[Hands-on projects for each phase]
+## Foundation Projects
+1. **Project 1** - Description and deliverables
+2. **Project 2** - Description and deliverables
+
+## Intermediate Projects
+1. **Project 3** - Description and deliverables
+2. **Project 4** - Description and deliverables
+
+## Advanced Projects
+1. **Major Project 1** - Description and deliverables
+2. **Major Project 2** - Description and deliverables
 
 # ASSESSMENT CHECKPOINTS
-[How to measure progress at each stage]
+## Weekly Reviews
+- **Technical Skills** - How to measure progress
+- **Project Quality** - What constitutes success
+- **Portfolio Growth** - Key metrics to track
+
+## Monthly Assessments
+- **Skill Evaluation** - Self-assessment criteria
+- **Project Review** - Quality standards
+- **Goal Adjustment** - How to adapt timeline
 
 # RESOURCE LIBRARY
-[Specific resources for each phase]
+## Essential Tools
+- **Tool 1** - Purpose and cost
+- **Tool 2** - Purpose and cost
+
+## Learning Materials
+- **Books** - List with brief descriptions
+- **Courses** - List with platforms and costs
+- **Online Resources** - Free and paid options
 
 # CAREER ADVANCEMENT PATH
-[How this roadmap leads to career growth]
+## Entry Level (0-1 years)
+- **Skills Required** - List of essential skills
+- **Portfolio Items** - What to showcase
+- **Job Search Strategy** - How to find opportunities
 
-Make it visual, timeline-focused, and practical. Include specific projects, deadlines, and success metrics.
+## Mid Level (1-3 years)
+- **Advanced Skills** - Next level competencies
+- **Leadership Opportunities** - How to advance
+- **Specialization Options** - Career paths to consider
+
+**CRITICAL REQUIREMENTS:**
+- Generate EXTENSIVE, DETAILED content that fills entire pages
+- Use ONLY the markdown syntax specified above
+- Make every phase specific and actionable
+- Ensure tables are properly formatted with | separators
+- Use **bold** for important terms and milestones
+- Include specific examples, projects, and detailed explanations
+- Add multiple subsections under each main section
+- Provide comprehensive lists with 5-10 items each
+- Include detailed timelines, costs, and specific resources
+- Make content dense and information-rich
+- Use emojis in headers: 📊 for data, 🎯 for goals, 📚 for resources, etc.
+- Ensure every page is fully utilized with valuable content
 ''';
 
       final model = GenerativeModel(
