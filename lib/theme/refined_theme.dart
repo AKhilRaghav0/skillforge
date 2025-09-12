@@ -8,6 +8,13 @@ class RefinedTheme {
   static const Color surfaceVariant = Color(0xFF30363D);
   static const Color borderColor = Color(0xFF30363D);
   
+  // Light Theme Colors
+  static const Color primaryLight = Color(0xFFFFFFFF);
+  static const Color secondaryLight = Color(0xFFF8F9FA);
+  static const Color surfaceLight = Color(0xFFF1F3F4);
+  static const Color surfaceVariantLight = Color(0xFFE8EAED);
+  static const Color borderColorLight = Color(0xFFDADCE0);
+  
   // Accent Colors - more refined and subtle
   static const Color accentBlue = Color(0xFF58A6FF);
   static const Color accentPurple = Color(0xFFA78BFA);
@@ -20,6 +27,11 @@ class RefinedTheme {
   static const Color textPrimary = Color(0xFFF0F6FC);
   static const Color textSecondary = Color(0xFF8B949E);
   static const Color textMuted = Color(0xFF6E7681);
+  
+  // Light Theme Text Colors
+  static const Color textPrimaryLight = Color(0xFF1F2937);
+  static const Color textSecondaryLight = Color(0xFF6B7280);
+  static const Color textMutedLight = Color(0xFF9CA3AF);
   
   // Status Colors
   static const Color success = accentGreen;
@@ -276,6 +288,98 @@ class RefinedTheme {
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         hintStyle: const TextStyle(color: textMuted),
         labelStyle: const TextStyle(color: textSecondary),
+      ),
+    );
+  }
+
+  static ThemeData get lightTheme {
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.light,
+      colorScheme: const ColorScheme.light(
+        primary: accentBlue,
+        secondary: accentPurple,
+        surface: primaryLight,
+        background: secondaryLight,
+        error: error,
+        onPrimary: Colors.white,
+        onSecondary: Colors.white,
+        onSurface: textPrimaryLight,
+        onBackground: textPrimaryLight,
+        onError: Colors.white,
+      ),
+      scaffoldBackgroundColor: primaryLight,
+      cardColor: surfaceLight,
+      dividerColor: borderColorLight,
+      textTheme: const TextTheme(
+        displayLarge: largeTitle,
+        displayMedium: title1,
+        displaySmall: title2,
+        headlineLarge: headline,
+        headlineMedium: headline,
+        headlineSmall: headline,
+        titleLarge: title1,
+        titleMedium: title2,
+        titleSmall: title3,
+        bodyLarge: body,
+        bodyMedium: callout,
+        bodySmall: caption1,
+        labelLarge: footnote,
+        labelMedium: caption1,
+        labelSmall: caption1,
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: accentBlue,
+          foregroundColor: Colors.white,
+          elevation: 0,
+          shadowColor: Colors.transparent,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+        ),
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: MaterialStateProperty.resolveWith((states) {
+          if (states.contains(MaterialState.selected)) {
+            return accentBlue;
+          }
+          return textMutedLight;
+        }),
+        trackColor: MaterialStateProperty.resolveWith((states) {
+          if (states.contains(MaterialState.selected)) {
+            return accentBlue.withOpacity(0.3);
+          }
+          return surfaceVariantLight;
+        }),
+      ),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: primaryLight,
+        elevation: 0,
+        centerTitle: true,
+        titleTextStyle: title2,
+        iconTheme: IconThemeData(color: textPrimaryLight),
+        surfaceTintColor: Colors.transparent,
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: surfaceVariantLight,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: borderColorLight),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: borderColorLight),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: const BorderSide(color: accentBlue, width: 2),
+        ),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        hintStyle: const TextStyle(color: textMutedLight),
+        labelStyle: const TextStyle(color: textSecondaryLight),
       ),
     );
   }

@@ -472,29 +472,12 @@ class _ModernAdvisorViewState extends State<ModernAdvisorView>
 
   Widget _buildInputArea(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            Theme.of(context).colorScheme.surface.withOpacity(0.95),
-            Theme.of(context).colorScheme.surface,
-          ],
-        ),
+      padding: const EdgeInsets.all(16),
+      decoration: const BoxDecoration(
+        color: RefinedTheme.primaryDark,
         border: Border(
-          top: BorderSide(
-            color: Theme.of(context).colorScheme.outline.withOpacity(0.1),
-            width: 1,
-          ),
+          top: BorderSide(color: RefinedTheme.borderColor, width: 1),
         ),
-        boxShadow: [
-          BoxShadow(
-            color: Theme.of(context).colorScheme.shadow.withOpacity(0.05),
-            blurRadius: 10,
-            offset: const Offset(0, -2),
-          ),
-        ],
       ),
       child: Row(
         children: [
@@ -520,19 +503,9 @@ class _ModernAdvisorViewState extends State<ModernAdvisorView>
           Expanded(
             child: Container(
               decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.surfaceVariant.withOpacity(0.3),
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(
-                  color: Theme.of(context).colorScheme.outline.withOpacity(0.2),
-                  width: 1.5,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Theme.of(context).colorScheme.shadow.withOpacity(0.03),
-                    blurRadius: 8,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
+                color: RefinedTheme.surfaceDark,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: RefinedTheme.borderColor, width: 1),
               ),
               child: TextField(
                 controller: _messageController,
@@ -540,23 +513,23 @@ class _ModernAdvisorViewState extends State<ModernAdvisorView>
                 textCapitalization: TextCapitalization.sentences,
                 decoration: InputDecoration(
                   hintText: 'Ask anything about your career...',
-                  hintStyle: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant.withOpacity(0.6),
+                  hintStyle: RefinedTheme.body.copyWith(
+                    color: RefinedTheme.textSecondary,
                     fontWeight: FontWeight.w400,
                   ),
                   border: InputBorder.none,
                   contentPadding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 18,
+                    horizontal: 16,
+                    vertical: 14,
                   ),
                   prefixIcon: PhosphorIcon(
                     PhosphorIcons.chatCircle(),
-                    color: Theme.of(context).colorScheme.onSurfaceVariant.withOpacity(0.4),
+                    color: RefinedTheme.textMuted,
                     size: 20,
                   ),
                 ),
-                style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurface,
+                style: RefinedTheme.body.copyWith(
+                  color: RefinedTheme.textPrimary,
                   height: 1.4,
                 ),
                 onSubmitted: (value) => _sendMessage(value),

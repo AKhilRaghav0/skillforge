@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:skillforge/theme/refined_theme.dart';
 import 'package:skillforge/providers/user_provider.dart';
 import 'package:skillforge/providers/theme_provider.dart';
+import 'package:skillforge/providers/settings_provider.dart';
 import 'package:skillforge/features/onboarding/refined_onboarding_view.dart';
 import 'package:skillforge/features/main/main_navigation.dart';
 
@@ -15,14 +16,16 @@ class ClimblyApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => UserProvider()),
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
+        ChangeNotifierProvider(create: (_) => SettingsProvider()),
       ],
       child: Consumer<ThemeProvider>(
         builder: (context, themeProvider, child) {
           return MaterialApp(
             title: 'Climbly',
             debugShowCheckedModeBanner: false,
-            theme: RefinedTheme.darkTheme,
-            themeMode: ThemeMode.dark,
+            theme: RefinedTheme.lightTheme,
+            darkTheme: RefinedTheme.darkTheme,
+            themeMode: themeProvider.isDarkMode ? ThemeMode.dark : ThemeMode.light,
             home: const AppWrapper(),
           );
         },

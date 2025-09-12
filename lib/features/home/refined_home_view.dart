@@ -29,14 +29,13 @@ class RefinedHomeView extends StatelessWidget {
                   const SizedBox(height: 24),
                   _buildQuickActions(context),
                   const SizedBox(height: 24),
-                  _buildRecentActivity(context),
+                  _buildRecentActivity(context, userProvider),
                 ],
               ),
             );
           },
         ),
       ),
-      floatingActionButton: _buildFloatingActionButton(context),
     );
   }
 
@@ -287,7 +286,10 @@ class RefinedHomeView extends StatelessWidget {
     );
   }
 
-  Widget _buildRecentActivity(BuildContext context) {
+  Widget _buildRecentActivity(BuildContext context, UserProvider userProvider) {
+    final lastScore = userProvider.lastScore;
+    final bestScore = userProvider.bestScore;
+    final assessments = userProvider.assessmentsTaken;
     return RefinedCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -307,35 +309,81 @@ class RefinedHomeView extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          Container(
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              color: RefinedTheme.surfaceVariant,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Column(
+          if (assessments > 0)
+            Column(
               children: [
-                PhosphorIcon(
-                  PhosphorIcons.clock(),
-                  color: RefinedTheme.textMuted,
-                  size: 32,
+                _activityRow(
+                  context,
+                  icon: PhosphorIcons.target(),
+                  label: 'Last Assessment',
+                  value: '$lastScore% score',
                 ),
                 const SizedBox(height: 12),
-                Text(
-                  'No recent activity',
-                  style: RefinedTheme.headline,
+                _activityRow(
+                  context,
+                  icon: PhosphorIcons.trophy(),
+                  label: 'Best Score',
+                  value: '$bestScore% best',
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  'Start exploring to see your progress here',
-                  style: RefinedTheme.caption1,
-                  textAlign: TextAlign.center,
+                const SizedBox(height: 12),
+                _activityRow(
+                  context,
+                  icon: PhosphorIcons.bookOpen(),
+                  label: 'Total Assessments',
+                  value: '$assessments taken',
                 ),
               ],
+            )
+          else
+            Container(
+              padding: const EdgeInsets.all(24),
+              decoration: BoxDecoration(
+                color: RefinedTheme.surfaceVariant,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Column(
+                children: [
+                  PhosphorIcon(
+                    PhosphorIcons.clock(),
+                    color: RefinedTheme.textMuted,
+                    size: 32,
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    'No recent activity',
+                    style: RefinedTheme.headline,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    'Take an assessment to see your progress here',
+                    style: RefinedTheme.caption1,
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
             ),
-          ),
         ],
       ),
+    );
+  }
+
+  Widget _activityRow(BuildContext context, {required IconData icon, required String label, required String value}) {
+    return Row(
+      children: [
+        Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: RefinedTheme.surfaceVariant,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: PhosphorIcon(icon, color: RefinedTheme.textSecondary, size: 18),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(label, style: RefinedTheme.body.copyWith(color: RefinedTheme.textSecondary)),
+        ),
+        Text(value, style: RefinedTheme.headline),
+      ],
     );
   }
 

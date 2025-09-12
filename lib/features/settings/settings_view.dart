@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
-import 'package:skillforge/app/theme.dart';
+import 'package:skillforge/theme/refined_theme.dart';
+import 'package:skillforge/widgets/refined/refined_card.dart';
+import 'package:skillforge/widgets/refined/refined_button.dart';
 import 'package:skillforge/providers/user_provider.dart';
 import 'package:skillforge/providers/theme_provider.dart';
+import 'package:skillforge/providers/settings_provider.dart';
 
 class SettingsView extends StatelessWidget {
   const SettingsView({super.key});
@@ -11,76 +14,62 @@ class SettingsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: ClimblyTheme.subtleGradient,
-        ),
-        child: SafeArea(
-          child: Consumer<UserProvider>(
-            builder: (context, userProvider, child) {
-              return Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildHeader(context),
-                    const SizedBox(height: 32),
-                    _buildUserInfo(context, userProvider.userData),
-                    const SizedBox(height: 24),
-                    _buildSettingsOptions(context),
-                    const Spacer(),
-                    _buildLogoutButton(context),
-                  ],
-                ),
-              );
-            },
-          ),
+      body: SafeArea(
+        child: Consumer2<UserProvider, ThemeProvider>(
+          builder: (context, userProvider, themeProvider, child) {
+            return SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildHeader(context, themeProvider),
+                  const SizedBox(height: 32),
+                  _buildUserInfo(context, userProvider.userData, themeProvider),
+                  const SizedBox(height: 24),
+                  _buildSettingsOptions(context, themeProvider),
+                  const SizedBox(height: 32),
+                  _buildLogoutButton(context, themeProvider),
+                ],
+              ),
+            );
+          },
         ),
       ),
     );
   }
 
-  Widget _buildHeader(BuildContext context) {
+  Widget _buildHeader(BuildContext context, ThemeProvider themeProvider) {
+    final isDark = themeProvider.isDarkMode;
     return Row(
+      mainAxisAlignment: MainAxisAlignment.start,
       children: [
         Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: ClimblyTheme.charcoal,
+            color: isDark ? RefinedTheme.surfaceVariant : RefinedTheme.surfaceVariantLight,
             borderRadius: BorderRadius.circular(12),
           ),
-          child:         PhosphorIcon(
-          PhosphorIcons.gear(),
-          color: ClimblyTheme.cream,
-          size: 24,
-        ),
+          child: PhosphorIcon(
+            PhosphorIcons.gear(),
+            color: isDark ? RefinedTheme.textPrimary : RefinedTheme.textPrimaryLight,
+            size: 20,
+          ),
         ),
         const SizedBox(width: 16),
         Text(
           'Settings',
-          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-            fontWeight: FontWeight.bold,
-            color: ClimblyTheme.charcoal,
+          style: RefinedTheme.title1.copyWith(
+            color: isDark ? RefinedTheme.textPrimary : RefinedTheme.textPrimaryLight,
           ),
         ),
       ],
     );
   }
 
-  Widget _buildUserInfo(BuildContext context, userData) {
-    return Container(
+  Widget _buildUserInfo(BuildContext context, userData, ThemeProvider themeProvider) {
+    final isDark = themeProvider.isDarkMode;
+    return RefinedCard(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: ClimblyTheme.cream,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: ClimblyTheme.charcoal.withOpacity(0.05),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -89,13 +78,13 @@ class SettingsView extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: ClimblyTheme.charcoal.withOpacity(0.1),
+                  color: isDark ? RefinedTheme.surfaceVariant : RefinedTheme.surfaceVariantLight,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child:                 PhosphorIcon(
-                  PhosphorIcons.user(),
-                  color: ClimblyTheme.charcoal,
-                  size: 24,
+                child: PhosphorIcon(
+                  PhosphorIcons.user(), 
+                  color: isDark ? RefinedTheme.textSecondary : RefinedTheme.textSecondaryLight, 
+                  size: 20
                 ),
               ),
               const SizedBox(width: 16),
@@ -104,16 +93,15 @@ class SettingsView extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      userData.name.isNotEmpty ? userData.name : 'User',
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: ClimblyTheme.charcoal,
-                      ),
+                      userData.name.isNotEmpty ? userData.name : 'User', 
+                      style: RefinedTheme.title3.copyWith(
+                        color: isDark ? RefinedTheme.textPrimary : RefinedTheme.textPrimaryLight,
+                      )
                     ),
                     Text(
                       userData.currentRole.isNotEmpty ? userData.currentRole : 'No role specified',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: ClimblyTheme.gray,
+                      style: RefinedTheme.subhead.copyWith(
+                        color: isDark ? RefinedTheme.textSecondary : RefinedTheme.textSecondaryLight,
                       ),
                     ),
                   ],
@@ -122,15 +110,16 @@ class SettingsView extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          _buildInfoRow(context, 'Experience Level', userData.experienceLevel.isNotEmpty ? userData.experienceLevel : 'Not specified'),
-          _buildInfoRow(context, 'Target Roles', userData.targetRoles.isNotEmpty ? userData.targetRoles.join(', ') : 'None selected'),
-          _buildInfoRow(context, 'Time Horizon', userData.timeHorizon.isNotEmpty ? userData.timeHorizon : 'Not specified'),
+          _buildInfoRow(context, 'Experience Level', userData.experienceLevel.isNotEmpty ? userData.experienceLevel : 'Not specified', themeProvider),
+          _buildInfoRow(context, 'Target Roles', userData.targetRoles.isNotEmpty ? userData.targetRoles.join(', ') : 'None selected', themeProvider),
+          _buildInfoRow(context, 'Time Horizon', userData.timeHorizon.isNotEmpty ? userData.timeHorizon : 'Not specified', themeProvider),
         ],
       ),
     );
   }
 
-  Widget _buildInfoRow(BuildContext context, String label, String value) {
+  Widget _buildInfoRow(BuildContext context, String label, String value, ThemeProvider themeProvider) {
+    final isDark = themeProvider.isDarkMode;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
@@ -139,18 +128,18 @@ class SettingsView extends StatelessWidget {
           SizedBox(
             width: 120,
             child: Text(
-              label,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: ClimblyTheme.gray,
-                fontWeight: FontWeight.w500,
-              ),
+              label, 
+              style: RefinedTheme.body.copyWith(
+                color: isDark ? RefinedTheme.textMuted : RefinedTheme.textMutedLight, 
+                fontWeight: FontWeight.w500
+              )
             ),
           ),
           Expanded(
             child: Text(
               value,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: ClimblyTheme.charcoal,
+              style: RefinedTheme.body.copyWith(
+                color: isDark ? RefinedTheme.textPrimary : RefinedTheme.textPrimaryLight
               ),
             ),
           ),
@@ -159,16 +148,16 @@ class SettingsView extends StatelessWidget {
     );
   }
 
-  Widget _buildSettingsOptions(BuildContext context) {
+  Widget _buildSettingsOptions(BuildContext context, ThemeProvider themeProvider) {
+    final isDark = themeProvider.isDarkMode;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Preferences',
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-            fontWeight: FontWeight.bold,
-            color: ClimblyTheme.charcoal,
-          ),
+          'Preferences', 
+          style: RefinedTheme.headline.copyWith(
+            color: isDark ? RefinedTheme.textPrimary : RefinedTheme.textPrimaryLight,
+          )
         ),
         const SizedBox(height: 16),
         _buildSettingsCard(context, [
@@ -190,16 +179,49 @@ class SettingsView extends StatelessWidget {
               );
             },
           ),
+          Consumer<SettingsProvider>(
+            builder: (context, settingsProvider, child) {
+              return _buildSettingsItem(
+                context,
+                'Notifications',
+                PhosphorIcons.bell(),
+                () {
+                  settingsProvider.setNotificationsEnabled(!settingsProvider.notificationsEnabled);
+                },
+                trailing: Switch(
+                  value: settingsProvider.notificationsEnabled,
+                  onChanged: (bool value) {
+                    settingsProvider.setNotificationsEnabled(value);
+                  },
+                ),
+              );
+            },
+          ),
+          Consumer<SettingsProvider>(
+            builder: (context, settingsProvider, child) {
+              return _buildSettingsItem(
+                context,
+                'Haptic Feedback',
+                PhosphorIcons.vibrate(),
+                () {
+                  settingsProvider.setHapticsEnabled(!settingsProvider.hapticsEnabled);
+                },
+                trailing: Switch(
+                  value: settingsProvider.hapticsEnabled,
+                  onChanged: (bool value) {
+                    settingsProvider.setHapticsEnabled(value);
+                  },
+                ),
+              );
+            },
+          ),
+        ]),
+        const SizedBox(height: 16),
+        _buildSettingsCard(context, [
           _buildSettingsItem(
             context,
             'Edit Profile',
             PhosphorIcons.user(),
-            () {},
-          ),
-          _buildSettingsItem(
-            context,
-            'Notification Settings',
-            PhosphorIcons.bell(),
             () {},
           ),
           _buildSettingsItem(
@@ -214,65 +236,58 @@ class SettingsView extends StatelessWidget {
             PhosphorIcons.question(),
             () {},
           ),
+          _buildSettingsItem(
+            context,
+            'Export Data',
+            PhosphorIcons.download(),
+            () {},
+          ),
         ]),
       ],
     );
   }
 
   Widget _buildSettingsCard(BuildContext context, List<Widget> children) {
-    return Container(
-      decoration: BoxDecoration(
-        color: ClimblyTheme.cream,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: ClimblyTheme.charcoal.withOpacity(0.05),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Column(children: children),
-    );
+    return RefinedCard(child: Column(children: children));
   }
 
   Widget _buildSettingsItem(BuildContext context, String title, IconData icon, VoidCallback onTap, {Widget? trailing}) {
-    return ListTile(
-      leading: PhosphorIcon(
-        icon,
-        color: ClimblyTheme.charcoal,
-        size: 20,
-      ),
-      title: Text(
-        title,
-        style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-          color: ClimblyTheme.charcoal,
-          fontWeight: FontWeight.w500,
-        ),
-      ),
-      trailing: trailing ?? PhosphorIcon(
-        PhosphorIcons.caretRight(),
-        color: ClimblyTheme.gray,
-        size: 16,
-      ),
-      onTap: onTap,
+    return Consumer<ThemeProvider>(
+      builder: (context, themeProvider, child) {
+        final isDark = themeProvider.isDarkMode;
+        return ListTile(
+          leading: PhosphorIcon(
+            icon, 
+            color: isDark ? RefinedTheme.textSecondary : RefinedTheme.textSecondaryLight, 
+            size: 20
+          ),
+          title: Text(
+            title, 
+            style: RefinedTheme.body.copyWith(
+              color: isDark ? RefinedTheme.textPrimary : RefinedTheme.textPrimaryLight,
+            )
+          ),
+          trailing: trailing ?? PhosphorIcon(
+            PhosphorIcons.caretRight(), 
+            color: isDark ? RefinedTheme.textMuted : RefinedTheme.textMutedLight, 
+            size: 16
+          ),
+          onTap: onTap,
+        );
+      },
     );
   }
 
-  Widget _buildLogoutButton(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      child: ElevatedButton.icon(
-        onPressed: () async {
-          await context.read<UserProvider>().clearUserData();
-        },
-        icon: PhosphorIcon(PhosphorIcons.signOut()),
-        label: const Text('Reset Profile'),
-        style: ElevatedButton.styleFrom(
-          backgroundColor: ClimblyTheme.grayLight,
-          foregroundColor: ClimblyTheme.cream,
-        ),
-      ),
+  Widget _buildLogoutButton(BuildContext context, ThemeProvider themeProvider) {
+    return RefinedButton(
+      text: 'Reset Profile',
+      style: RefinedButtonStyle.secondary,
+      size: RefinedButtonSize.large,
+      onPressed: () async {
+        await context.read<UserProvider>().clearUserData();
+      },
+      icon: PhosphorIcon(PhosphorIcons.signOut()),
+      fullWidth: true,
     );
   }
 }
