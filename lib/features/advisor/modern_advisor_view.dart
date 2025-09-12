@@ -9,6 +9,9 @@ import 'package:skillforge/services/resume_service.dart';
 import 'package:skillforge/services/pdf_service.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:lottie/lottie.dart';
+import 'package:skillforge/theme/refined_theme.dart';
+import 'package:skillforge/widgets/refined/refined_card.dart';
+import 'package:skillforge/widgets/refined/refined_button.dart';
 
 class ModernAdvisorView extends StatefulWidget {
   const ModernAdvisorView({super.key});
@@ -50,7 +53,7 @@ class _ModernAdvisorViewState extends State<ModernAdvisorView>
     return ChangeNotifierProvider.value(
       value: _viewModel,
       child: Scaffold(
-        backgroundColor: Theme.of(context).colorScheme.surface,
+        backgroundColor: RefinedTheme.primaryDark,
         body: SafeArea(
           child: Column(
             children: [
@@ -73,10 +76,10 @@ class _ModernAdvisorViewState extends State<ModernAdvisorView>
       height: _hasMessages ? 60 : 80,
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surface,
-        border: Border(
+        color: RefinedTheme.primaryDark,
+        border: const Border(
           bottom: BorderSide(
-            color: Theme.of(context).colorScheme.outline.withOpacity(0.1),
+            color: RefinedTheme.borderColor,
             width: 1,
           ),
         ),
@@ -93,19 +96,20 @@ class _ModernAdvisorViewState extends State<ModernAdvisorView>
                           width: 28,
                           height: 28,
                           decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.primary,
+                            gradient: RefinedTheme.primaryGradient,
                             borderRadius: BorderRadius.circular(14),
+                            boxShadow: RefinedTheme.accentShadow,
                           ),
                           child: PhosphorIcon(
                             PhosphorIcons.robot(),
-                            color: Theme.of(context).colorScheme.onPrimary,
+                            color: RefinedTheme.textPrimary,
                             size: 14,
                           ),
                         ),
                         const SizedBox(width: 8),
                         Text(
                           'AI Career Advisor',
-                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          style: RefinedTheme.title3.copyWith(
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -117,7 +121,7 @@ class _ModernAdvisorViewState extends State<ModernAdvisorView>
                   onPressed: () => _showClearChatDialog(context),
                   icon: PhosphorIcon(
                     PhosphorIcons.trash(),
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    color: RefinedTheme.textMuted,
                   ),
                 ),
               ],
@@ -125,7 +129,7 @@ class _ModernAdvisorViewState extends State<ModernAdvisorView>
           : Center(
               child: Text(
                 'AI Career Advisor',
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                style: RefinedTheme.title1.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -154,16 +158,7 @@ class _ModernAdvisorViewState extends State<ModernAdvisorView>
 
   Widget _buildIntegratedChat(BuildContext context, AdvisorViewModel viewModel) {
     return Container(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            Theme.of(context).colorScheme.surface,
-            Theme.of(context).colorScheme.surface.withOpacity(0.95),
-          ],
-        ),
-      ),
+      color: RefinedTheme.primaryDark,
       child: ListView.builder(
         controller: _scrollController,
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -193,18 +188,18 @@ class _ModernAdvisorViewState extends State<ModernAdvisorView>
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
                 color: isUser 
-                    ? Theme.of(context).colorScheme.primary
-                    : Theme.of(context).colorScheme.surfaceVariant.withOpacity(0.3),
+                    ? RefinedTheme.accentBlue
+                    : RefinedTheme.surfaceDark,
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
                   color: isUser 
-                      ? Theme.of(context).colorScheme.primary.withOpacity(0.2)
-                      : Theme.of(context).colorScheme.outline.withOpacity(0.1),
+                      ? RefinedTheme.accentBlue.withOpacity(0.2)
+                      : RefinedTheme.borderColor,
                   width: 1,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Theme.of(context).colorScheme.shadow.withOpacity(0.05),
+                    color: Colors.black.withOpacity(0.2),
                     blurRadius: 8,
                     offset: const Offset(0, 2),
                   ),
@@ -213,8 +208,8 @@ class _ModernAdvisorViewState extends State<ModernAdvisorView>
               child: isUser
                   ? Text(
                       message.content,
-                      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                        color: Theme.of(context).colorScheme.onPrimary,
+                      style: RefinedTheme.body.copyWith(
+                        color: RefinedTheme.textPrimary,
                         height: 1.6,
                       ),
                     )
@@ -223,36 +218,36 @@ class _ModernAdvisorViewState extends State<ModernAdvisorView>
                       isMarkdown: true,
                       speed: const Duration(milliseconds: 15),
                       markdownStyleSheet: MarkdownStyleSheet(
-                        p: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        p: RefinedTheme.body.copyWith(
+                          color: RefinedTheme.textSecondary,
                           height: 1.6,
                         ),
-                        h1: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        h1: RefinedTheme.title2.copyWith(
+                          color: RefinedTheme.textPrimary,
                           fontWeight: FontWeight.bold,
                         ),
-                        h2: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        h2: RefinedTheme.title3.copyWith(
+                          color: RefinedTheme.textPrimary,
                           fontWeight: FontWeight.bold,
                         ),
-                        h3: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        h3: RefinedTheme.headline.copyWith(
+                          color: RefinedTheme.textPrimary,
                           fontWeight: FontWeight.bold,
                         ),
-                        strong: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        strong: RefinedTheme.body.copyWith(
+                          color: RefinedTheme.textPrimary,
                           fontWeight: FontWeight.bold,
                         ),
-                        listBullet: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: Theme.of(context).colorScheme.primary,
+                        listBullet: RefinedTheme.body.copyWith(
+                          color: RefinedTheme.accentBlue,
                         ),
-                        code: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        code: RefinedTheme.footnote.copyWith(
                           fontFamily: 'monospace',
-                          backgroundColor: Theme.of(context).colorScheme.surfaceVariant.withOpacity(0.5),
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                          backgroundColor: RefinedTheme.surfaceVariant.withOpacity(0.5),
+                          color: RefinedTheme.textSecondary,
                         ),
                         codeblockDecoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.surfaceVariant.withOpacity(0.3),
+                          color: RefinedTheme.surfaceVariant.withOpacity(0.3),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         codeblockPadding: const EdgeInsets.all(12),

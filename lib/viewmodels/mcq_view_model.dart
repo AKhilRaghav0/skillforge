@@ -81,6 +81,14 @@ class MCQViewModel extends ChangeNotifier {
     final int elapsedMs = DateTime.now().millisecondsSinceEpoch - t0;
     debugPrint('⏱️  [MCQ] generated ${questions.length} questions in ${elapsedMs}ms');
 
+    // Check if we have valid questions
+    if (questions.isEmpty) {
+      debugPrint('❌ [MCQ] No questions generated, staying in loading state');
+      _isLoading = false;
+      notifyListeners();
+      return;
+    }
+
     _session = MCQSession(
       id: 's_${DateTime.now().millisecondsSinceEpoch}',
       category: category,
@@ -104,6 +112,7 @@ class MCQViewModel extends ChangeNotifier {
     _streak = 0;
     _lives = difficulty == AssessmentDifficulty.hard ? 3 : 9999; // effectively infinite
     _isLoading = false;
+    debugPrint('✅ [MCQ] Session created with ${questions.length} questions');
     notifyListeners();
   }
 
@@ -181,6 +190,19 @@ class MCQViewModel extends ChangeNotifier {
     if (_streak >= 5) earned.add('Streak Master');
     if (s.difficulty == AssessmentDifficulty.hard && _lives >= 2) earned.add('Hardcore Survivor');
     s.badges = earned;
+    notifyListeners();
+  }
+
+  // Resets the current session and all tracking state
+  void resetSession() {
+    debugPrint('🔄 [MCQ] resetSession');
+    _session = null;
+    _answers = <MCQAnswer>[];
+    _currentIndex = 0;
+    _isLoading = false;
+    _xp = 0;
+    _streak = 0;
+    _lives = 3;
     notifyListeners();
   }
 }

@@ -58,10 +58,21 @@ class GeminiAssessmentService implements AssessmentService {
       stopwatch.stop();
       debugPrint('✅ [Gemini] response received in ${stopwatch.elapsedMilliseconds}ms');
 
-      final String text = response.text ?? '{}';
+      final String text = response.text ?? '[]';
       debugPrint('📝 [Gemini] raw length=${text.length}');
-      final Map<String, dynamic> jsonMap = json.decode(text) as Map<String, dynamic>;
-      final List<dynamic> list = jsonMap['questions'] as List<dynamic>? ?? <dynamic>[];
+      final String trimmed = text.trim();
+      List<dynamic> list;
+      try {
+        if (trimmed.startsWith('[')) {
+          list = (json.decode(trimmed) as List<dynamic>);
+        } else {
+          final Map<String, dynamic> jsonMap = json.decode(trimmed) as Map<String, dynamic>;
+          list = jsonMap['questions'] as List<dynamic>? ?? <dynamic>[];
+        }
+      } catch (e) {
+        debugPrint('❌ [Gemini] JSON parse failed: $e');
+        list = <dynamic>[];
+      }
       final questions = list
           .map((dynamic e) => MCQQuestion.fromJson((e as Map).cast<String, dynamic>()))
           .toList();

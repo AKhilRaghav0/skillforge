@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:skillforge/app/theme.dart';
+import 'package:skillforge/theme/refined_theme.dart';
 import 'package:skillforge/providers/user_provider.dart';
 import 'package:skillforge/providers/theme_provider.dart';
-import 'package:skillforge/features/onboarding/onboarding_view.dart';
+import 'package:skillforge/features/onboarding/refined_onboarding_view.dart';
 import 'package:skillforge/features/main/main_navigation.dart';
 
 class ClimblyApp extends StatelessWidget {
@@ -19,11 +19,10 @@ class ClimblyApp extends StatelessWidget {
       child: Consumer<ThemeProvider>(
         builder: (context, themeProvider, child) {
           return MaterialApp(
-            title: 'climbly',
+            title: 'Climbly',
             debugShowCheckedModeBanner: false,
-            theme: ClimblyTheme.build(isDark: false),
-            darkTheme: ClimblyTheme.build(isDark: true),
-            themeMode: themeProvider.isDarkMode ? ThemeMode.dark : ThemeMode.light,
+            theme: RefinedTheme.darkTheme,
+            themeMode: ThemeMode.dark,
             home: const AppWrapper(),
           );
         },
@@ -67,7 +66,7 @@ class _AppWrapperState extends State<AppWrapper> {
 
         if (!userProvider.isOnboarded) {
           debugPrint('📝 Showing onboarding flow');
-          return const OnboardingView();
+          return const RefinedOnboardingView();
         }
 
         debugPrint('🏠 Showing main navigation');
