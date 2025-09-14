@@ -6,6 +6,7 @@ import 'package:skillforge/providers/theme_provider.dart';
 import 'package:skillforge/providers/settings_provider.dart';
 import 'package:skillforge/features/onboarding/refined_onboarding_view.dart';
 import 'package:skillforge/features/main/main_navigation.dart';
+import 'package:skillforge/features/learning/learning_plan_screen.dart';
 
 class ClimblyApp extends StatelessWidget {
   const ClimblyApp({super.key});
@@ -18,16 +19,14 @@ class ClimblyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
         ChangeNotifierProvider(create: (_) => SettingsProvider()),
       ],
-      child: Consumer<ThemeProvider>(
-        builder: (context, themeProvider, child) {
-          return MaterialApp(
-            title: 'Climbly',
-            debugShowCheckedModeBanner: false,
-            theme: RefinedTheme.lightTheme,
-            darkTheme: RefinedTheme.darkTheme,
-            themeMode: themeProvider.isDarkMode ? ThemeMode.dark : ThemeMode.light,
-            home: const AppWrapper(),
-          );
+      child: MaterialApp(
+        title: 'Climbly',
+        debugShowCheckedModeBanner: false,
+        theme: RefinedTheme.darkTheme,
+        themeMode: ThemeMode.dark,
+        home: const AppWrapper(),
+        routes: {
+          '/learning-plan': (_) => const LearningPlanScreen(),
         },
       ),
     );

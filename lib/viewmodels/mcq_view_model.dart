@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 
 import '../models/mcq.dart';
+import '../services/question_tracking_service.dart';
 
 /// Service interface so we can plug Gemini or a mock.
 abstract class AssessmentService {
@@ -120,13 +121,16 @@ class MCQViewModel extends ChangeNotifier {
     final MCQSession? s = _session;
     if (s == null) return;
     final MCQQuestion q = s.questions[_currentIndex];
-    final bool isCorrect = optionIndex == q.correctIndex;
+    final bool isCorrect = optionIndex == q.displayCorrectIndex;
     _answers[_currentIndex] = MCQAnswer(
       questionId: q.id,
       selectedIndex: optionIndex,
       isCorrect: isCorrect,
       answeredAtMs: DateTime.now().millisecondsSinceEpoch,
     );
+    
+    // Track the answered question
+    _trackAnsweredQuestion(q, isCorrect);
 
     // RPG mechanics: streaks, XP, and lives (for hard)
     if (isCorrect) {
@@ -191,6 +195,19 @@ class MCQViewModel extends ChangeNotifier {
     if (s.difficulty == AssessmentDifficulty.hard && _lives >= 2) earned.add('Hardcore Survivor');
     s.badges = earned;
     notifyListeners();
+  }
+
+  /// Track answered question to avoid repetition
+  void _trackAnsweredQuestion(MCQQuestion question, bool isCorrect) {
+    if (_session == null) return;
+    
+    QuestionTrackingService.instance.markQuestionAnswered(
+      questionId: question.id,
+      category: _session!.category,
+      subtopic: _session!.subtopic,
+      difficulty: _session!.difficulty,
+      wasCorrect: isCorrect,
+    );
   }
 
   // Resets the current session and all tracking state

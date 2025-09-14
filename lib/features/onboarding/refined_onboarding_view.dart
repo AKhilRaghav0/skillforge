@@ -45,8 +45,7 @@ class _RefinedOnboardingViewState extends State<RefinedOnboardingView> {
                 child: PageView(
                   controller: _pageController,
                   onPageChanged: (index) {
-                    // Page change is handled by the PageView controller
-                    // The OnboardingViewModel will be updated through navigation buttons
+                    _viewModel.setCurrentPage(index);
                   },
                   children: const [
                     _WelcomePage(),

@@ -17,7 +17,7 @@ class _MainNavigationState extends State<MainNavigation> {
 
   final List<Widget> _pages = [
     const RefinedHomeView(),
-    const ModernAdvisorView(),
+        const ModernAdvisorView(),
     const SettingsView(),
   ];
 
@@ -30,9 +30,9 @@ class _MainNavigationState extends State<MainNavigation> {
       ),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
-          color: RefinedTheme.surfaceDark,
-          border: const Border(
-            top: BorderSide(color: RefinedTheme.borderColor, width: 1),
+          color: Theme.of(context).colorScheme.surface,
+          border: Border(
+            top: BorderSide(color: Theme.of(context).dividerColor, width: 1),
           ),
         ),
         child: BottomNavigationBar(
@@ -45,15 +45,15 @@ class _MainNavigationState extends State<MainNavigation> {
           type: BottomNavigationBarType.fixed,
           backgroundColor: Colors.transparent,
           elevation: 0,
-          selectedItemColor: RefinedTheme.accentBlue,
-          unselectedItemColor: RefinedTheme.textMuted,
+          selectedItemColor: Theme.of(context).colorScheme.primary,
+          unselectedItemColor: Theme.of(context).colorScheme.onSurfaceVariant,
           selectedLabelStyle: RefinedTheme.caption.copyWith(
             fontWeight: FontWeight.w600,
-            color: RefinedTheme.accentBlue,
+            color: Theme.of(context).colorScheme.primary,
           ),
           unselectedLabelStyle: RefinedTheme.caption.copyWith(
             fontWeight: FontWeight.w400,
-            color: RefinedTheme.textMuted,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),
           items: [
             BottomNavigationBarItem(
@@ -64,7 +64,7 @@ class _MainNavigationState extends State<MainNavigation> {
             BottomNavigationBarItem(
               icon: _buildNavIcon(PhosphorIcons.chatCircle(), 1),
               activeIcon: _buildActiveNavIcon(PhosphorIcons.chatCircle(), 1),
-              label: 'Advisor',
+              label: 'Climbly',
             ),
             BottomNavigationBarItem(
               icon: _buildNavIcon(PhosphorIcons.gear(), 2),
@@ -80,7 +80,7 @@ class _MainNavigationState extends State<MainNavigation> {
   Widget _buildNavIcon(IconData icon, int index) {
     return PhosphorIcon(
       icon,
-      color: _currentIndex == index ? RefinedTheme.accentBlue : RefinedTheme.textMuted,
+      color: _currentIndex == index ? Theme.of(context).colorScheme.primary : Theme.of(context).colorScheme.onSurfaceVariant,
       size: 24,
     );
   }
@@ -88,7 +88,7 @@ class _MainNavigationState extends State<MainNavigation> {
   Widget _buildActiveNavIcon(IconData icon, int index) {
     return PhosphorIcon(
       icon,
-      color: RefinedTheme.accentBlue,
+      color: Theme.of(context).colorScheme.primary,
       size: 24,
     );
   }

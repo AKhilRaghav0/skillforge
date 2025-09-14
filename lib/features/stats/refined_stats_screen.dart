@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
-import 'package:lottie/lottie.dart';
 
 import '../../providers/user_provider.dart';
 import '../../theme/refined_theme.dart';
@@ -14,9 +13,8 @@ class RefinedStatsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: RefinedTheme.primaryDark,
       appBar: AppBar(
-        backgroundColor: RefinedTheme.primaryDark,
+        backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
           onPressed: () => Navigator.of(context).pop(),
@@ -25,11 +23,8 @@ class RefinedStatsScreen extends StatelessWidget {
             foregroundColor: RefinedTheme.textPrimary,
           ),
         ),
-        title: Text(
-          'Your Progress',
-          style: RefinedTheme.title2,
-        ),
-        centerTitle: true,
+        title: const Text('Your Progress', style: RefinedTheme.title2),
+        centerTitle: false,
         actions: [
           IconButton(
             onPressed: () => _showShareDialog(context),
@@ -72,8 +67,7 @@ class RefinedStatsScreen extends StatelessWidget {
                 
                 const SizedBox(height: 24),
                 
-                // Action Buttons
-                _buildActionButtons(context),
+                // End of content
               ],
             ),
           );
@@ -179,7 +173,7 @@ class RefinedStatsScreen extends StatelessWidget {
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           crossAxisCount: 2,
-          childAspectRatio: 1.5,
+          childAspectRatio: 1.2,
           crossAxisSpacing: 16,
           mainAxisSpacing: 16,
           children: [
@@ -215,36 +209,55 @@ class RefinedStatsScreen extends StatelessWidget {
 
   Widget _buildStatCard(String title, String value, IconData icon, Color color) {
     return RefinedCard(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(12),
+      child: Padding(
+        padding: const EdgeInsets.all(8),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: color.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(
+                  color: color.withOpacity(0.2),
+                  width: 1,
+                ),
+              ),
+              child: Center(
+                child: PhosphorIcon(
+                  icon,
+                  color: color,
+                  size: 18,
+                ),
+              ),
             ),
-            child: PhosphorIcon(
-              icon,
-              color: color,
-              size: 24,
+            const SizedBox(height: 6),
+            Text(
+              value,
+              style: RefinedTheme.caption.copyWith(
+                color: color,
+                fontWeight: FontWeight.w700,
+                fontSize: 16,
+              ),
             ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            value,
-            style: RefinedTheme.title2.copyWith(
-              color: color,
-              fontWeight: FontWeight.bold,
+            const SizedBox(height: 2),
+            Text(
+              title,
+              style: RefinedTheme.caption.copyWith(
+                color: RefinedTheme.textSecondary,
+                fontWeight: FontWeight.w500,
+                fontSize: 11,
+              ),
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            title,
-            style: RefinedTheme.caption,
-            textAlign: TextAlign.center,
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -507,30 +520,7 @@ class RefinedStatsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildActionButtons(BuildContext context) {
-    return Column(
-      children: [
-        RefinedButton(
-          text: 'Take Assessment',
-          style: RefinedButtonStyle.primary,
-          size: RefinedButtonSize.large,
-          onPressed: () {
-            // Navigate to assessment
-            Navigator.pop(context);
-          },
-          icon: PhosphorIcon(PhosphorIcons.star()),
-        ),
-        const SizedBox(height: 12),
-        RefinedButton(
-          text: 'Share Progress',
-          style: RefinedButtonStyle.secondary,
-          size: RefinedButtonSize.large,
-          onPressed: () => _showShareDialog(context),
-          icon: PhosphorIcon(PhosphorIcons.share()),
-        ),
-      ],
-    );
-  }
+  // Removed bottom action buttons per request
 
   Color _getDifficultyColor(String difficulty) {
     switch (difficulty.toLowerCase()) {

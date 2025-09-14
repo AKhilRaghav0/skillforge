@@ -3,10 +3,11 @@ import 'package:provider/provider.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import '../../theme/refined_theme.dart';
 import '../../widgets/refined/refined_card.dart';
-import '../../widgets/refined/refined_button.dart';
 import '../../providers/user_provider.dart';
+import '../../providers/theme_provider.dart';
 import '../stats/refined_stats_screen.dart';
 import '../assessment/refined_assessment_screen.dart';
+import '../learning/saved_paths_screen.dart';
 
 class RefinedHomeView extends StatelessWidget {
   const RefinedHomeView({super.key});
@@ -14,22 +15,21 @@ class RefinedHomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: RefinedTheme.primaryDark,
       body: SafeArea(
-        child: Consumer<UserProvider>(
-          builder: (context, userProvider, child) {
+        child: Consumer2<UserProvider, ThemeProvider>(
+          builder: (context, userProvider, themeProvider, child) {
             return SingleChildScrollView(
               padding: const EdgeInsets.all(20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _buildHeader(context, userProvider),
+                  _buildHeader(context, userProvider, themeProvider),
                   const SizedBox(height: 24),
-                  _buildStatsSection(context, userProvider),
+                  _buildStatsSection(context, userProvider, themeProvider),
                   const SizedBox(height: 24),
-                  _buildQuickActions(context),
+                  _buildQuickActions(context, themeProvider),
                   const SizedBox(height: 24),
-                  _buildRecentActivity(context, userProvider),
+                  _buildRecentActivity(context, userProvider, themeProvider),
                 ],
               ),
             );
@@ -39,7 +39,8 @@ class RefinedHomeView extends StatelessWidget {
     );
   }
 
-  Widget _buildHeader(BuildContext context, UserProvider userProvider) {
+  Widget _buildHeader(BuildContext context, UserProvider userProvider, ThemeProvider themeProvider) {
+    final bool isDark = themeProvider.isDarkMode;
     final name = userProvider.userData.name.isNotEmpty ? userProvider.userData.name : 'there';
     final hour = DateTime.now().hour;
     String greeting;
@@ -56,23 +57,30 @@ class RefinedHomeView extends StatelessWidget {
       children: [
         Text(
           greeting,
-          style: RefinedTheme.subhead,
+          style: RefinedTheme.subhead.copyWith(
+            color: isDark ? RefinedTheme.textSecondary : RefinedTheme.textSecondaryLight,
+          ),
         ),
         const SizedBox(height: 4),
         Text(
           name,
-          style: RefinedTheme.largeTitle,
+          style: RefinedTheme.largeTitle.copyWith(
+            color: isDark ? RefinedTheme.textPrimary : RefinedTheme.textPrimaryLight,
+          ),
         ),
         const SizedBox(height: 8),
         Text(
           'Ready to advance your career?',
-          style: RefinedTheme.body,
+          style: RefinedTheme.body.copyWith(
+            color: isDark ? RefinedTheme.textPrimary : RefinedTheme.textPrimaryLight,
+          ),
         ),
       ],
     );
   }
 
-  Widget _buildStatsSection(BuildContext context, UserProvider userProvider) {
+  Widget _buildStatsSection(BuildContext context, UserProvider userProvider, ThemeProvider themeProvider) {
+    final bool isDark = themeProvider.isDarkMode;
     return RefinedCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -82,7 +90,9 @@ class RefinedHomeView extends StatelessWidget {
             children: [
               Text(
                 'Your Progress',
-                style: RefinedTheme.title3,
+                style: RefinedTheme.title3.copyWith(
+                  color: isDark ? RefinedTheme.textPrimary : RefinedTheme.textPrimaryLight,
+                ),
               ),
               IconButton(
                 onPressed: () {
@@ -163,13 +173,16 @@ class RefinedHomeView extends StatelessWidget {
     );
   }
 
-  Widget _buildQuickActions(BuildContext context) {
+  Widget _buildQuickActions(BuildContext context, ThemeProvider themeProvider) {
+    final bool isDark = themeProvider.isDarkMode;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           'Quick Actions',
-          style: RefinedTheme.title3,
+          style: RefinedTheme.title3.copyWith(
+            color: isDark ? RefinedTheme.textPrimary : RefinedTheme.textPrimaryLight,
+          ),
         ),
         const SizedBox(height: 16),
         GridView.count(
@@ -198,7 +211,10 @@ class RefinedHomeView extends StatelessWidget {
               'Explore opportunities',
               PhosphorIcons.ladder(),
               RefinedTheme.accentPurple,
-              () {},
+              () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const SavedPathsScreen()),
+              ),
             ),
             _buildActionCard(
               context,
@@ -206,15 +222,18 @@ class RefinedHomeView extends StatelessWidget {
               'Personalized roadmap',
               PhosphorIcons.book(),
               RefinedTheme.accentGreen,
-              () {},
+              () => Navigator.pushNamed(context, '/learning-plan'),
             ),
             _buildActionCard(
               context,
-              'Mock Interview',
-              'Practice sessions',
-              PhosphorIcons.chatCircle(),
+              'Saved Paths',
+              'Your learning journeys',
+              PhosphorIcons.bookmark(),
               RefinedTheme.accentOrange,
-              () {},
+              () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const SavedPathsScreen()),
+              ),
             ),
           ],
         ),
@@ -286,7 +305,8 @@ class RefinedHomeView extends StatelessWidget {
     );
   }
 
-  Widget _buildRecentActivity(BuildContext context, UserProvider userProvider) {
+  Widget _buildRecentActivity(BuildContext context, UserProvider userProvider, ThemeProvider themeProvider) {
+    final bool isDark = themeProvider.isDarkMode;
     final lastScore = userProvider.lastScore;
     final bestScore = userProvider.bestScore;
     final assessments = userProvider.assessmentsTaken;
@@ -298,13 +318,15 @@ class RefinedHomeView extends StatelessWidget {
             children: [
               PhosphorIcon(
                 PhosphorIcons.clock(),
-                color: RefinedTheme.textSecondary,
+                color: isDark ? RefinedTheme.textSecondary : RefinedTheme.textSecondaryLight,
                 size: 20,
               ),
               const SizedBox(width: 8),
               Text(
                 'Recent Activity',
-                style: RefinedTheme.title3,
+                style: RefinedTheme.title3.copyWith(
+                  color: isDark ? RefinedTheme.textPrimary : RefinedTheme.textPrimaryLight,
+                ),
               ),
             ],
           ),
@@ -387,63 +409,5 @@ class RefinedHomeView extends StatelessWidget {
     );
   }
 
-  Widget _buildFloatingActionButton(BuildContext context) {
-    return TweenAnimationBuilder<double>(
-      duration: const Duration(seconds: 2),
-      tween: Tween(begin: 0.0, end: 1.0),
-      builder: (context, value, child) {
-        return Transform.scale(
-          scale: 0.95 + (0.05 * value),
-          child: Container(
-            decoration: BoxDecoration(
-              gradient: RefinedTheme.primaryGradient,
-              borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(
-                  color: RefinedTheme.accentBlue.withOpacity(0.3),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
-                ),
-                BoxShadow(
-                  color: RefinedTheme.accentBlue.withOpacity(0.1),
-                  blurRadius: 24,
-                  offset: const Offset(0, 8),
-                ),
-              ],
-            ),
-            child: FloatingActionButton(
-              onPressed: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute(builder: (context) => const RefinedAssessmentScreen()),
-                );
-              },
-              backgroundColor: Colors.transparent,
-              foregroundColor: RefinedTheme.textPrimary,
-              elevation: 0,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  PhosphorIcon(
-                    PhosphorIcons.sword(),
-                    size: 24,
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    'Start',
-                    style: RefinedTheme.caption.copyWith(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 10,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        );
-      },
-      onEnd: () {
-        // Animation will restart automatically
-      },
-    );
-  }
+  // Floating action button removed per updated design
 }

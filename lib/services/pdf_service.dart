@@ -1236,7 +1236,7 @@ Please create a detailed, professional learning roadmap with the following struc
                 child: pw.Column(
                   children: [
                     pw.Text(
-                      'Climbly AI Career Advisor',
+                      'Climbly',
                       style: pw.TextStyle(
                         fontSize: 28,
                         fontWeight: pw.FontWeight.bold,

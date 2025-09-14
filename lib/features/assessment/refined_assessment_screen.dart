@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
-import 'package:lottie/lottie.dart';
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:confetti/confetti.dart';
 import 'package:share_plus/share_plus.dart';
@@ -10,11 +9,9 @@ import '../../models/mcq.dart';
 import '../../services/gemini_assessment_service.dart';
 import '../../services/keys.dart';
 import '../../viewmodels/mcq_view_model.dart';
-import '../../providers/user_provider.dart';
 import '../../theme/refined_theme.dart';
 import '../../widgets/refined/refined_card.dart';
 import '../../widgets/refined/refined_button.dart';
-import 'result_card.dart';
 
 class RefinedAssessmentScreen extends StatelessWidget {
   const RefinedAssessmentScreen({super.key});
@@ -101,9 +98,8 @@ class _RefinedAssessmentScaffoldState extends State<_RefinedAssessmentScaffold> 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: RefinedTheme.primaryDark,
       appBar: AppBar(
-        backgroundColor: RefinedTheme.primaryDark,
+        backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
           onPressed: () => Navigator.of(context).pop(),
@@ -112,11 +108,8 @@ class _RefinedAssessmentScaffoldState extends State<_RefinedAssessmentScaffold> 
             foregroundColor: RefinedTheme.textPrimary,
           ),
         ),
-        title: Text(
-          'Skill Assessment',
-          style: RefinedTheme.title2,
-        ),
-        centerTitle: true,
+        title: const Text('Skill Assessment', style: RefinedTheme.title2),
+        centerTitle: false,
       ),
       body: Consumer<MCQViewModel>(
         builder: (context, viewModel, child) {
@@ -151,9 +144,12 @@ class _RefinedAssessmentScaffoldState extends State<_RefinedAssessmentScaffold> 
             width: 120,
             height: 120,
             decoration: BoxDecoration(
-              gradient: RefinedTheme.primaryGradient,
+              color: RefinedTheme.accentBlue,
               borderRadius: BorderRadius.circular(24),
-              boxShadow: RefinedTheme.accentShadow,
+              border: Border.all(
+                color: RefinedTheme.accentBlue.withOpacity(0.3),
+                width: 2,
+              ),
             ),
             child: Center(
               child: Column(
@@ -168,7 +164,7 @@ class _RefinedAssessmentScaffoldState extends State<_RefinedAssessmentScaffold> 
                         child: PhosphorIcon(
                           PhosphorIcons.sword(),
                           size: 48,
-                          color: RefinedTheme.accentBlue,
+                          color: RefinedTheme.textPrimary,
                         ),
                       );
                     },
@@ -181,7 +177,7 @@ class _RefinedAssessmentScaffoldState extends State<_RefinedAssessmentScaffold> 
                     width: 4,
                     height: 20,
                     decoration: BoxDecoration(
-                      color: RefinedTheme.accentBlue,
+                      color: RefinedTheme.textPrimary,
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -193,7 +189,7 @@ class _RefinedAssessmentScaffoldState extends State<_RefinedAssessmentScaffold> 
           AnimatedTextKit(
             animatedTexts: [
               TypewriterAnimatedText(
-                'Generating your personalized assessment...',
+                'Generating your personalized quiz...',
                 textStyle: RefinedTheme.title3,
                 speed: const Duration(milliseconds: 100),
               ),
@@ -207,12 +203,17 @@ class _RefinedAssessmentScaffoldState extends State<_RefinedAssessmentScaffold> 
                 textStyle: RefinedTheme.title3,
                 speed: const Duration(milliseconds: 100),
               ),
+              TypewriterAnimatedText(
+                'Almost ready to begin...',
+                textStyle: RefinedTheme.title3,
+                speed: const Duration(milliseconds: 100),
+              ),
             ],
             isRepeatingAnimation: true,
           ),
           const SizedBox(height: 16),
           Text(
-            'Creating the perfect assessment for your skill level',
+            'Creating the perfect quiz for your skill level',
             style: RefinedTheme.subhead,
           ),
         ],
@@ -521,7 +522,7 @@ class _RefinedAssessmentScaffoldState extends State<_RefinedAssessmentScaffold> 
                   style: RefinedTheme.title3,
                 ),
                 const SizedBox(height: 24),
-                ...question.options.asMap().entries.map((entry) {
+                ...question.displayOptions.asMap().entries.map((entry) {
                   final index = entry.key;
                   final option = entry.value;
                   final isSelected = currentAnswer.selectedIndex == index;
@@ -534,9 +535,17 @@ class _RefinedAssessmentScaffoldState extends State<_RefinedAssessmentScaffold> 
                       child: Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: isSelected ? RefinedTheme.accentBlue.withOpacity(0.1) : RefinedTheme.surfaceDark,
+                          color: isSelected 
+                              ? RefinedTheme.accentBlue.withOpacity(0.1)
+                              : (Theme.of(context).brightness == Brightness.dark
+                                  ? RefinedTheme.surfaceDark
+                                  : RefinedTheme.surfaceVariantLight),
                           borderRadius: BorderRadius.circular(12),
-                          border: isSelected ? Border.all(color: RefinedTheme.accentBlue) : Border.all(color: RefinedTheme.borderColor),
+                          border: isSelected 
+                              ? Border.all(color: RefinedTheme.accentBlue)
+                              : Border.all(color: Theme.of(context).brightness == Brightness.dark
+                                  ? RefinedTheme.borderColor
+                                  : RefinedTheme.borderColorLight),
                         ),
                         child: Row(
                           children: [
@@ -650,9 +659,12 @@ class _RefinedAssessmentScaffoldState extends State<_RefinedAssessmentScaffold> 
                       width: 120,
                       height: 120,
                       decoration: BoxDecoration(
-                        gradient: RefinedTheme.primaryGradient,
+                        color: RefinedTheme.accentBlue,
                         shape: BoxShape.circle,
-                        boxShadow: RefinedTheme.accentShadow,
+                        border: Border.all(
+                          color: RefinedTheme.accentBlue.withOpacity(0.3),
+                          width: 2,
+                        ),
                       ),
                       child: Center(
                         child: Text(
@@ -804,7 +816,9 @@ class _RefinedAssessmentScaffoldState extends State<_RefinedAssessmentScaffold> 
           const SizedBox(height: 12),
           LinearProgressIndicator(
             value: (viewModel.currentIndex + 1) / session.questions.length,
-            backgroundColor: RefinedTheme.surfaceDark,
+            backgroundColor: Theme.of(context).brightness == Brightness.dark
+                ? RefinedTheme.surfaceDark
+                : RefinedTheme.surfaceVariantLight,
             valueColor: AlwaysStoppedAnimation<Color>(RefinedTheme.accentBlue),
             minHeight: 8,
             borderRadius: BorderRadius.circular(4),
@@ -884,7 +898,9 @@ class _RefinedAssessmentScaffoldState extends State<_RefinedAssessmentScaffold> 
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: RefinedTheme.primaryDark,
+      backgroundColor: Theme.of(context).brightness == Brightness.dark
+          ? RefinedTheme.primaryDark
+          : RefinedTheme.primaryLight,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -918,7 +934,6 @@ class _RefinedAssessmentScaffoldState extends State<_RefinedAssessmentScaffold> 
                 itemBuilder: (context, index) {
                   final question = session.questions[index];
                   final selectedAnswer = viewModel.answers[index];
-                  final correctAnswer = question.correctIndex;
                   
                   return RefinedCard(
                     margin: const EdgeInsets.only(bottom: 16),
@@ -935,11 +950,11 @@ class _RefinedAssessmentScaffoldState extends State<_RefinedAssessmentScaffold> 
                         const SizedBox(height: 8),
                         Text(question.stem, style: RefinedTheme.body),
                         const SizedBox(height: 12),
-                        ...question.options.asMap().entries.map((entry) {
+                        ...question.displayOptions.asMap().entries.map((entry) {
                           final answerIndex = entry.key;
                           final option = entry.value;
                           final isSelected = selectedAnswer.selectedIndex == answerIndex;
-                          final isCorrect = answerIndex == correctAnswer;
+                          final isCorrect = answerIndex == question.displayCorrectIndex;
                           
                           Color backgroundColor;
                           Color textColor;
@@ -954,9 +969,10 @@ class _RefinedAssessmentScaffoldState extends State<_RefinedAssessmentScaffold> 
                             textColor = RefinedTheme.accentRed;
                             borderColor = RefinedTheme.accentRed;
                           } else {
-                            backgroundColor = RefinedTheme.surfaceDark;
-                            textColor = RefinedTheme.textSecondary;
-                            borderColor = RefinedTheme.borderColor;
+                            final bool isDark = Theme.of(context).brightness == Brightness.dark;
+                            backgroundColor = isDark ? RefinedTheme.surfaceDark : RefinedTheme.surfaceVariantLight;
+                            textColor = isDark ? RefinedTheme.textSecondary : RefinedTheme.textSecondaryLight;
+                            borderColor = isDark ? RefinedTheme.borderColor : RefinedTheme.borderColorLight;
                           }
                           
                           return Container(

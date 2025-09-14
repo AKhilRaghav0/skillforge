@@ -119,16 +119,22 @@ class OnboardingViewModel extends ChangeNotifier {
   bool _validateCurrentPage() {
     switch (_currentPage) {
       case 0:
-        return _name.isNotEmpty && _currentRole.isNotEmpty;
+        return true; // Welcome page
       case 1:
-        return _skills.isNotEmpty && _interests.isNotEmpty;
+        return _name.isNotEmpty && _currentRole.isNotEmpty; // Profile
       case 2:
-        return _experienceLevel.isNotEmpty && _timeHorizon.isNotEmpty;
+        return _skills.isNotEmpty; // Skills selection
       case 3:
-        return _targetRoles.isNotEmpty;
+        return _experienceLevel.isNotEmpty && _timeHorizon.isNotEmpty; // Goals
       default:
         return false;
     }
+  }
+
+  void setCurrentPage(int index) {
+    if (index == _currentPage) return;
+    _currentPage = index;
+    notifyListeners();
   }
 
   UserData buildUserData() {

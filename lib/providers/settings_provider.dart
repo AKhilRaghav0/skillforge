@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:vibration/vibration.dart';
+import 'package:flutter/services.dart';
 
 class SettingsProvider extends ChangeNotifier {
   static const String _notificationsKey = 'notifications_enabled';
@@ -50,25 +50,19 @@ class SettingsProvider extends ChangeNotifier {
 
   Future<void> triggerHaptic() async {
     if (_hapticsEnabled) {
-      if (await Vibration.hasVibrator() ?? false) {
-        Vibration.vibrate(duration: 50);
-      }
+      HapticFeedback.selectionClick();
     }
   }
 
   Future<void> triggerSuccessHaptic() async {
     if (_hapticsEnabled) {
-      if (await Vibration.hasVibrator() ?? false) {
-        Vibration.vibrate(pattern: [0, 100, 50, 100]);
-      }
+      HapticFeedback.lightImpact();
     }
   }
 
   Future<void> triggerErrorHaptic() async {
     if (_hapticsEnabled) {
-      if (await Vibration.hasVibrator() ?? false) {
-        Vibration.vibrate(pattern: [0, 200, 100, 200]);
-      }
+      HapticFeedback.heavyImpact();
     }
   }
 }

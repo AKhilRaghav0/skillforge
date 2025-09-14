@@ -161,24 +161,6 @@ class SettingsView extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         _buildSettingsCard(context, [
-          Consumer<ThemeProvider>(
-            builder: (context, themeProvider, child) {
-              return _buildSettingsItem(
-                context,
-                'Dark Mode',
-                themeProvider.isDarkMode ? PhosphorIcons.moon() : PhosphorIcons.sun(),
-                () {
-                  themeProvider.toggleTheme();
-                },
-                trailing: Switch(
-                  value: themeProvider.isDarkMode,
-                  onChanged: (bool value) {
-                    themeProvider.toggleTheme();
-                  },
-                ),
-              );
-            },
-          ),
           Consumer<SettingsProvider>(
             builder: (context, settingsProvider, child) {
               return _buildSettingsItem(
